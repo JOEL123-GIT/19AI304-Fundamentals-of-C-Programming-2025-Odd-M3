@@ -28,7 +28,12 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() { int num, binary[32], i = 0; printf("Enter a decimal number: "); scanf("%d", &num); if (num == 0) { printf("Binary equivalent: 0\n"); return 0; } int temp = num; while (temp > 0) { binary[i] = temp % 2; temp = temp / 2; i++; } printf("Binary equivalent: "); for (int j = i - 1; j >= 0; j--) { printf("%d", binary[j]); } printf("\n"); return 0; }
 # Output:
+<img width="1170" height="638" alt="image" src="https://github.com/user-attachments/assets/5431a4e7-456e-4d98-a1b2-f02743a67ed1" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +72,12 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() { int rows, cols, found = 0; printf("Enter number of rows and columns: "); scanf("%d %d", &rows, &cols); int matrix[rows][cols]; printf("Enter matrix elements:\n"); for (int i = 0; i < rows; i++) { for (int j = 0; j < cols; j++) { scanf("%d", &matrix[i][j]); } } for (int i = 0; i < rows; i++) { int minRow = matrix[i][0]; int colIdx = 0; for (int j = 1; j < cols; j++) { if (matrix[i][j] < minRow) { minRow = matrix[i][j]; colIdx = j; } } int isMaxInCol = 1; for (int k = 0; k < rows; k++) { if (matrix[k][colIdx] > minRow) { isMaxInCol = 0; break; } } if (isMaxInCol) { printf("Saddle point found: %d at position (%d, %d)\n", minRow, i + 1, colIdx + 1); found = 1; } } if (!found) { printf("No saddle point exists in the matrix.\n"); } return 0; }
 # Output:
+<img width="1216" height="683" alt="image" src="https://github.com/user-attachments/assets/49886990-3e8c-4e3a-92d5-d36c14035e08" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +111,12 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h> #include <string.h>
+
+int main() { char str[100]; printf("Enter a string: "); fgets(str, sizeof(str), stdin); str[strcspn(str, "\n")] = '\0'; int left = 0; int right = strlen(str) - 1; while (left < right) { char temp = str[left]; str[left] = str[right]; str[right] = temp; left++; right--; } printf("Reversed string: %s\n", str); return 0; }
 # Output:
+<img width="1184" height="692" alt="image" src="https://github.com/user-attachments/assets/cac5e6d8-b880-4567-b4fc-a15535dc2cbb" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,8 +150,15 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h> #include <string.h>
+
+int main() { char str[100]; int freq[256] = {0}; printf("Enter a string: "); fgets(str, sizeof(str), stdin); str[strcspn(str, "\n")] = '\0'; for (int i = 0; str[i] != '\0'; i++) { freq[(unsigned char)str[i]]++; } printf("Character frequencies:\n"); for (int i = 0; i < 256; i++) { if (freq[i] > 0) { printf("'%c' = %d\n", i, freq[i]); } } return 0; }
 # Output:
-# Result: 
+<img width="1177" height="692" alt="image" src="https://github.com/user-attachments/assets/c64b74bb-a26f-4d2f-966f-313941a31ba3" />
+
+
+
+ # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
 
@@ -169,7 +191,12 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h> #include <string.h>
+
+int main() { char str[200]; char words[50][50]; int uniqueCount = 0; printf("Enter a string: "); fgets(str, sizeof(str), stdin); str[strcspn(str, "\n")] = '\0'; char *token = strtok(str, " "); while (token != NULL) { int isDuplicate = 0; for (int i = 0; i < uniqueCount; i++) { if (strcmp(words[i], token) == 0) { isDuplicate = 1; break; } } if (!isDuplicate) { strcpy(words[uniqueCount], token); uniqueCount++; } token = strtok(NULL, " "); } printf("String with unique words: "); for (int i = 0; i < uniqueCount; i++) { printf("%s", words[i]); if (i < uniqueCount - 1) { printf(" "); } } printf("\n"); return 0; }
 # Output:
+<img width="1186" height="688" alt="image" src="https://github.com/user-attachments/assets/cba8514d-f9bb-400d-8825-dbccb26c0268" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
